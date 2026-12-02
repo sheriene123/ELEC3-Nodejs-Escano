@@ -89,3 +89,5 @@ node set2/n5-api/index.js
 ```
 
 The server runs on http://127.0.0.1:8001. See the [N5 endpoint guide](set2/n5-api/README.md) for request examples and response statuses.
+
+![N5 browser output showing the three student records returned by GET /api/students](set2/n5-api/screenshots/n5-get-students.png)
