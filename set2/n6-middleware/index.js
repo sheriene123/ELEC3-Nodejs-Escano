@@ -12,7 +12,7 @@ const students = [
 ];
 
 function sendJson(response, status, body) {
-    response.writeHead(status, { "Content-Type": "application/json; charset=utf-8" });
+    response.statusCode = status;
     response.end(JSON.stringify(body));
 }
 
@@ -101,12 +101,20 @@ function logRequest(request, response, next) {
     console.log(`${new Date().toISOString()} ${request.method} ${request.url}`);
     next();
 }
+function setJsonHeader(request, response, next) {
+    response.setHeader("Content-Type", "application/json; charset=utf-8");
+    next();
+}
+
 const server = http.createServer((request, response) => {
+    // Run both middleware functions before dispatching to the API routes.
     logRequest(request, response, () => {
-        handleRequest(request, response).catch((error) => {
-            if (response.destroyed) return;
-            console.error(error.message);
-            sendJson(response, 500, { message: "Internal server error" });
+        setJsonHeader(request, response, () => {
+            handleRequest(request, response).catch((error) => {
+                if (response.destroyed) return;
+                console.error(error.message);
+                sendJson(response, 500, { message: "Internal server error" });
+            });
         });
     });
 });
