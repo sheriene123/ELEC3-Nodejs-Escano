@@ -12,6 +12,7 @@
 | N2 - Modular Calculator | Run five arithmetic operations from the command line | [set1/n2-calculator](set1/n2-calculator) |
 | N3 - File Manager | Create, read, append, delete, and list text files | [set1/n3-file-manager](set1/n3-file-manager) |
 | N4 - Basic HTTP Server | Serve Home, About, and Contact pages with a 404 fallback | [set2/n4-server](set2/n4-server) |
+| N5 - Student REST API | List, find, add, update, and delete student records as JSON | [set2/n5-api](set2/n5-api) |
 
 ## How to Run N1
 
@@ -80,3 +81,11 @@ Open Home at http://127.0.0.1:8000/, then try /about, /contact, and /missing.
 ![N4 Contact page](set2/n4-server/screenshots/n4-contact.png)
 
 ![N4 missing page response](set2/n4-server/screenshots/n4-not-found.png)
+
+## How to Run N5
+
+```powershell
+node set2/n5-api/index.js
+```
+
+The server runs on http://127.0.0.1:8001. See the [N5 endpoint guide](set2/n5-api/README.md) for request examples and response statuses.
