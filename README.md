@@ -11,6 +11,7 @@
 | N1 - Project Setup and Package Management | Initialize an npm project, install dependencies, and run a start script | [set1/n1-setup](set1/n1-setup) |
 | N2 - Modular Calculator | Run five arithmetic operations from the command line | [set1/n2-calculator](set1/n2-calculator) |
 | N3 - File Manager | Create, read, append, delete, and list text files | [set1/n3-file-manager](set1/n3-file-manager) |
+| N4 - Basic HTTP Server | Serve Home, About, and Contact pages with a 404 fallback | [set2/n4-server](set2/n4-server) |
 
 ## How to Run N1
 
@@ -61,3 +62,21 @@ node index.js delete demo.txt
 ![N3 terminal output showing create, read, update, delete, and missing-file errors](set1/n3-file-manager/screenshots/n3-create-read-update-delete.png)
 
 ![N3 terminal output listing the full paths, names, extensions, and contents of the three sample files](set1/n3-file-manager/screenshots/n3-list.png)
+
+## How to Run N4
+
+From the repository root:
+
+```powershell
+node set2/n4-server/index.js
+```
+
+Open Home at http://127.0.0.1:8000/, then try /about, /contact, and /missing.
+
+![N4 Home page](set2/n4-server/screenshots/n4-home.png)
+
+![N4 About page](set2/n4-server/screenshots/n4-about.png)
+
+![N4 Contact page](set2/n4-server/screenshots/n4-contact.png)
+
+![N4 missing page response](set2/n4-server/screenshots/n4-not-found.png)
